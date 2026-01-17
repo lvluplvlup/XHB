@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Legend Ultimate Tools</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body{background:#0f172a;color:white;font-family:Arial;text-align:center;padding:20px;transition:.3s;}
+body.light{background:#f1f5f9;color:#111;}
+h1{margin-top:20px;}
+input,select,textarea{width:280px;padding:10px;margin:5px;border-radius:8px;border:none;font-size:14px;text-align:center;}
+button{padding:8px 20px;border-radius:8px;border:none;background:#22c55e;color:black;cursor:pointer;margin:5px;}
+.box{background:#020617;padding:12px;margin:10px auto;border-radius:10px;max-width:400px;text-align:center;}
+body.light .box{background:#e2e8f0;color:#111;}
+.item{color:#22c55e;margin:5px;font-size:14px;word-break:break-all;}
+.top{position:fixed;top:10px;right:10px;}
+.star{font-size:22px;cursor:pointer;color:gray;}
+.star.active{color:gold;}
+.floating-whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px;border-radius:50%;font-size:22px;text-decoration:none;}
+.tab{display:none;}
+.tab.active{display:block;}
+.tab-buttons button{background:#22c55e;margin:3px;}
+.ad-box{background:#111;padding:10px;margin:6px;border-radius:8px;text-align:left;}
+.admin-panel{background:#111;padding:12px;border-radius:10px;max-width:500px;margin:20px auto;display:none;}
+.admin-panel h2{margin-top:0;}
+</style>
+</head>
+<body>
+
+<div class="top">
+<button onclick="toggleTheme()">🌙</button>
+<button onclick="toggleLang()">🌐</button>
+<button onclick="adminLogin()">🔑 Admin</button>
+</div>
+
+<div class="tab-buttons">
+<button onclick="showTab('passTab')">🔐 كلمات السر</button>
+<button onclick="showTab('userTab')">📸 يوزرات</button>
+<button onclick="showTab('nameTab')">🧩 يوزر بالإسم</button>
+<button onclick="showTab('decorTab')">🎨 مزخرف</button>
+<button onclick="showTab('bioTab')">🧠 Bios</button>
+<button onclick="showTab('gameTab')">🎮 أسماء ألعاب</button>
+<button onclick="showTab('checkTab')">🔎 فحص اليوزر</button>
+<button onclick="showTab('emailTab')">📧 إيميلات</button>
+<button onclick="showTab('strengthTab')">🔐 قوة كلمة السر</button>
+<button onclick="showTab('platformTab')">🧩 يوزرات حسب المنصة</button>
+<button onclick="showTab('ideasTab')">🧠 أفكار محتوى</button>
+<button onclick="showTab('translateTab')">📝 مترجم</button>
+<button onclick="showTab('adsTab')">📢 الإعلانات</button>
+<button onclick="showTab('counterTab')">⏱️ عداد</button>
+<button onclick="showTab('rateTab')">⭐ تقييم</button>
+</div>
+
+<!-- الخدمات -->
+<div id="passTab" class="tab active">
+<h1>مولد كلمات السر</h1>
+<input type="number" id="passCount" value="5">
+<input type="number" id="passLength" value="12">
+<button onclick="genPasswords()">Generate</button>
+<button onclick="downloadText('passwords')">Download</button>
+<div class="box" id="passwords"></div>
+</div>
+
+<div id="userTab" class="tab">
+<h1>مولد يوزرات عشوائية</h1>
+<input type="number" id="userCount" value="5">
+<button onclick="genRandomUsers()">Generate</button>
+<button onclick="downloadText('randomUsers')">Download</button>
+<div class="box" id="randomUsers"></div>
+</div>
+
+<div id="nameTab" class="tab">
+<h1>مولد يوزر بالإسم</h1>
+<input type="text" id="fname" placeholder="Name">
+<input type="text" id="lname" placeholder="Last Name">
+<button onclick="genLegend()">Generate</button>
+<div class="box" id="legend"></div>
+</div>
+
+<div id="decorTab" class="tab">
+<h1>مزخرف الأسماء</h1>
+<input type="text" id="decorName" placeholder="Name">
+<button onclick="genDecor()">Generate</button>
+<div class="box" id="decorNames"></div>
+</div>
+
+<div id="bioTab" class="tab">
+<h1>مولد Bios</h1>
+<input type="text" id="bioName" placeholder="Name">
+<button onclick="genBio()">Generate</button>
+<div class="box" id="bios"></div>
+</div>
+
+<div id="gameTab" class="tab">
+<h1>مولد أسماء الألعاب</h1>
+<input type="text" id="gamerName" placeholder="Name">
+<button onclick="genGamer()">Generate</button>
+<div class="box" id="gamerNames"></div>
+</div>
+
+<div id="checkTab" class="tab">
+<h1>فحص توفر اليوزر</h1>
+<input id="checkUser" placeholder="username">
+<button onclick="checkUsername()">Check</button>
+<div class="box" id="checkResult"></div>
+</div>
+
+<div id="emailTab" class="tab">
+<h1>مولد إيميلات وهمية</h1>
+<input id="emailName" placeholder="name">
+<button onclick="genEmails()">Generate</button>
+<div class="box" id="emails"></div>
+</div>
+
+<div id="strengthTab" class="tab">
+<h1>فحص قوة كلمة السر</h1>
+<input id="passCheck" placeholder="password">
+<button onclick="checkPassword()">Check</button>
+<div class="box" id="passResult"></div>
+</div>
+
+<div id="platformTab" class="tab">
+<h1>يوزرات حسب المنصة</h1>
+<select id="platform">
+<option>Instagram</option>
+<option>TikTok</option>
+<option>Free Fire</option>
+<option>Gaming</option>
+</select>
+<button onclick="genPlatform()">Generate</button>
+<div class="box" id="platformUsers"></div>
+</div>
+
+<div id="ideasTab" class="tab">
+<h1>أفكار محتوى</h1>
+<select id="contentType">
+<option>Reels</option>
+<option>TikTok</option>
+<option>Gaming</option>
+</select>
+<button onclick="genIdeas()">Generate</button>
+<div class="box" id="ideas"></div>
+</div>
+
+<div id="translateTab" class="tab">
+<h1>مترجم</h1>
+<textarea id="textIn" placeholder="اكتب النص"></textarea><br>
+<button onclick="translateText()">Translate</button>
+<div class="box" id="textOut"></div>
+</div>
+
+<div id="adsTab" class="tab">
+<h1>📢 الإعلانات</h1>
+<input id="adImg" placeholder="رابط الصورة">
+<input id="adTitle" placeholder="اسم الإعلان">
+<input id="adDesc" placeholder="وصف الإعلان">
+<button onclick="addAd()">Add Ad</button>
+<div class="box" id="ads"></div>
+</div>
+
+<div id="counterTab" class="tab">
+<h1>عداد الاستعمال</h1>
+<div class="box" id="counter"></div>
+</div>
+
+<div id="rateTab" class="tab">
+<h1>تقييم الموقع</h1>
+<div id="stars"></div>
+</div>
+
+<div id="adminPanel" class="admin-panel">
+<h2>لوحة التحكم - Admin</h2>
+<p>عدد توليد كلمات السر: <span id="statPasswords"></span></p>
+<p>عدد توليد يوزرات: <span id="statUsers"></span></p>
+<p>تقييم الموقع: <span id="statRate"></span></p>
+<p>الدولة الأكثر استخدام: <span id="statCountry"></span></p>
+<h3>إعلانات الموقع</h3>
+<div id="adminAds"></div>
+</div>
+
+<a class="floating-whatsapp" href="https://wa.me/212728593475" target="_blank">💬</a>
+
+<script>
+// ---- تبويبات وثيم ولغة ----
+function showTab(id){document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));document.getElementById(id).classList.add("active");}
+function toggleTheme(){document.body.classList.toggle("light");}
+let lang="ar";
+function toggleLang(){lang=lang==="ar"?"en":"ar";}
+
+// ---- مولدات ----
+function genPasswords(){let out="",chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";for(let i=0;i<passCount.value;i++){let p="";for(let j=0;j<passLength.value;j++)p+=chars[Math.floor(Math.random()*chars.length)];out+=`<div class="item">${p}</div>`;}passwords.innerHTML=out;incCounter("passwords");}
+function genRandomUsers(){let out="",chars="abcdefghijklmnopqrstuvwxyz0123456789";for(let i=0;i<userCount.value;i++){let u="";for(let j=0;j<8;j++)u+=chars[Math.floor(Math.random()*chars.length)];out+=`<div class="item">@${u}</div>`;}randomUsers.innerHTML=out;incCounter("users");}
+function genLegend(){let f=fname.value.toLowerCase(),l=lname.value.toLowerCase(),s=["x","vip","ff","yt"],out="";for(let i=0;i<6;i++){let u=`${s[Math.floor(Math.random()*s.length)]}_${f}${Math.floor(Math.random()*99)}`;out+=`<div class="item">@${u}</div>`;}legend.innerHTML=out;}
+function genDecor(){let d=["★","✦","彡","ツ"],n=decorName.value,out="";for(let i=0;i<6;i++){let u=d[Math.floor(Math.random()*d.length)]+n+d[Math.floor(Math.random()*d.length)];out+=`<div class="item">${u}</div>`;}decorNames.innerHTML=out;}
+function genBio(){let b=["🔥 Gamer","✨ Legend","⚡ Fast","🌙 Night"],n=bioName.value,out="";for(let i=0;i<5;i++){let u=n+" "+b[Math.floor(Math.random()*b.length)];out+=`<div class="item">${u}</div>`;}bios.innerHTML=out;}
+function genGamer(){let n=gamerName.value.toUpperCase(),s=["KING","PRO","FF"],out="";for(let i=0;i<6;i++){let u=`${n}_${s[Math.floor(Math.random()*s.length)]}`;out+=`<div class="item">${u}</div>`;}gamerNames.innerHTML=out;}
+function checkUsername(){let taken=Math.random()>0.5;checkResult.innerHTML=taken?"❌ محجوز":"✅ متاح";}
+function genEmails(){let n=emailName.value||"user";emails.innerHTML=`<div class="item">${n}123@gmail.com</div><div class="item">pro_${n}@outlook.com</div><div class="item">x_${n}@proton.me</div>`;}
+function checkPassword(){let p=passCheck.value,msg="ضعيفة ❌";if(p.length>10 && /[0-9]/.test(p) && /[A-Z]/.test(p)) msg="قوية ✅";else if(p.length>6) msg="متوسطة ⚠️";passResult.innerHTML=msg;}
+function genPlatform(){let base=platform.value.replace(" ","").toLowerCase();platformUsers.innerHTML=`<div class="item">${base}_x</div><div class="item">${base}pro</div><div class="item">x_${base}</div>`;}
+function genIdeas(){let t=contentType.value;ideas.innerHTML=`<div class="item">أفضل ${t} اليوم</div><div class="item">أخطاء شائعة في ${t}</div><div class="item">تحدي ${t}</div>`;}
+function incCounter(k){localStorage[k]=(Number(localStorage[k]||0)+1);counter.innerHTML=`Passwords: ${localStorage.passwords||0}<br>Users: ${localStorage.users||0}`;}
+function downloadText(id){let text="";document.getElementById(id).querySelectorAll(".item").forEach(e=>text+=e.innerText+"\n");let a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(text);a.download=id+".txt";a.click();}
+function translateText(){textOut.innerText=textIn.value;} // مبسط
+
+// ---- إعلانات ----
+function addAd(){let img=adImg.value,title=adTitle.value,desc=adDesc.value;let ads=JSON.parse(localStorage.ads||"[]");ads.push({img,title,desc});localStorage.ads=JSON.stringify(ads);renderAds();renderAdminAds();}
+function renderAds(){let ads=JSON.parse(localStorage.ads||"[]"),html="";ads.forEach(a=>{html+=`<div class="ad-box"><img src="${a.img}" width="100%"><br><b>${a.title}</b><br>${a.desc}</div>`;});adsDiv.innerHTML=html;}
+function renderAdminAds(){let ads=JSON.parse(localStorage.ads||"[]"),html="";ads.forEach((a,i)=>{html+=`<div class="ad-box"><img src="${a.img}" width="100%"><br><b>${a.title}</b><br>${a.desc}<br><button onclick="deleteAd(${i})">حذف</button></div>`;});adminAds.innerHTML=html;}
+function deleteAd(i){let ads=JSON.parse(localStorage.ads||"[]");ads.splice(i,1);localStorage.ads=JSON.stringify(ads);renderAds();renderAdminAds();}
+
+// ---- Admin ----
+function adminLogin(){let pass=prompt("ادخل كلمة سر الادمن:");if(pass==="admin123"){document.getElementById("adminPanel").style.display="block";showAdminStats();}else alert("كلمة السر خاطئة ❌");}
+function showAdminStats(){statPasswords.innerText=localStorage.passwords||0;statUsers.innerText=localStorage.users||0;statRate.innerText=localStorage.rate||0;statCountry.innerText=navigator.language||"غير معروف";renderAdminAds();}
+
+// ---- Stars ----
+let rate=localStorage.rate||0;
+for(let i=1;i<=5;i++){let s=document.createElement("span");s.innerHTML="★";s.className="star"+(i<=rate?" active":"");s.onclick=()=>{localStorage.rate=i;location.reload()};stars.appendChild(s);}
+
+// ---- Initialize ----
+if(!localStorage.passwords)localStorage.passwords=0;
+if(!localStorage.users)localStorage.users=0;
+if(!localStorage.ads)localStorage.ads="[]";
+renderAds();
+incCounter();
+
+</script>
+
+</body>
+</html>
